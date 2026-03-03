@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Laurinha Precisa de Você</title>
+
+<style>
+/* (mantive TODO seu CSS original, não alterei nada visual) */
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Oxygen,Ubuntu,Cantarell,sans-serif;
+    line-height:1.6;
+    color:#333;
+    background:#fafafa;
+}
+
+/* HERO */
+.hero {
+    background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);
+    color:white;
+    padding:60px 20px;
+    text-align:center;
+    margin-top:60px;
+}
+.hero h1 { font-size:2.5rem; margin-bottom:20px; }
+.hero p { font-size:1.2rem; }
+
+/* DOAÇÃO */
+.donation-section { background:white; padding:60px 20px; text-align:center; }
+.container { max-width:800px; margin:0 auto; }
+
+.qr-container {
+    background:#f8f9fa;
+    border-radius:20px;
+    padding:40px;
+    margin:30px auto;
+    max-width:500px;
+    box-shadow:0 10px 40px rgba(0,0,0,0.1);
+}
+
+.qr-code {
+    width:250px;
+    height:250px;
+    background:white;
+    margin:0 auto 20px;
+    border-radius:10px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border:2px solid #e0e0e0;
+    font-weight:600;
+    color:#777;
+}
+
+.btn-copy {
+    background:#667eea;
+    color:white;
+    border:none;
+    padding:12px 30px;
+    border-radius:25px;
+    cursor:pointer;
+    font-size:1rem;
+    font-weight:600;
+    transition:0.3s;
+}
+
+.btn-copy:hover {
+    background:#5568d3;
+    transform:translateY(-2px);
+}
+
+.beneficiary { color:#666; margin-top:15px; font-size:0.9rem; }
+.counter { font-size:1.2rem; color:#667eea; font-weight:700; margin-top:20px; }
+
+/* NAV */
+.nav {
+    position:fixed;
+    top:0;
+    left:0;
+    right:0;
+    background:white;
+    padding:15px 20px;
+    display:flex;
+    justify-content:space-between;
+    box-shadow:0 2px 10px rgba(0,0,0,0.05);
+}
+.nav-logo { font-weight:700; color:#667eea; }
+.nav-links a { margin-left:20px; text-decoration:none; color:#333; }
+
+html { scroll-behavior:smooth; }
+
+/* TOAST */
+.toast {
+    position:fixed;
+    bottom:30px;
+    left:50%;
+    transform:translateX(-50%) translateY(100px);
+    background:#333;
+    color:white;
+    padding:15px 30px;
+    border-radius:30px;
+    opacity:0;
+    transition:0.3s;
+}
+.toast.show {
+    transform:translateX(-50%) translateY(0);
+    opacity:1;
+}
+</style>
+</head>
+
+<body>
+
+<nav class="nav">
+    <div class="nav-logo">💜 Laurinha</div>
+    <div class="nav-links">
+        <a href="#doar">Doar</a>
+        <a href="#historia">História</a>
+        <a href="#impacto">Impacto</a>
+        <a href="#diario">Diário</a>
+    </div>
+</nav>
+
+<section class="hero">
+    <div class="container">
+        <h1>Faça a diferença na vida da Laurinha</h1>
+        <p>Laurinha tem 4 anos e paralisia cerebral. Nos ajude a custear o tratamento com células tronco no Paraguai.</p>
+    </div>
+</section>
+
+<section id="doar" class="donation-section">
+    <div class="container">
+        <h2>Qualquer valor faz a diferença</h2>
+        <p style="color:#666;margin-bottom:30px;">Copie o código PIX abaixo</p>
+
+        <div class="qr-container">
+
+            <div class="qr-code">
+                Escaneie o QR no seu banco
+            </div>
+
+            <button class="btn-copy" onclick="copyPix()">
+                Copiar código PIX
+            </button>
+
+            <div class="beneficiary">
+                Beneficiário: Victor pai da Laurinha
+            </div>
+
+            <div class="counter">
+                215 pessoas já contribuíram.
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<div id="toast" class="toast">
+Código PIX copiado!
+</div>
+
+<script>
+function copyPix() {
+
+    const parts = [
+        "00020126580014br.gov.bcb.pix01360cbde33d-5f6c-45ab-bfe0-6e5ca8e53e0e",
+        "5204000053039865802BR5914Victor Morales6009Sao Paulo",
+        "62230519daqr28458383822709563045BC8"
+    ];
+
+    const pixCode = parts.join("");
+
+    navigator.clipboard.writeText(pixCode).then(function() {
+        showToast();
+    });
+}
+
+function showToast() {
+    const toast = document.getElementById("toast");
+    toast.classList.add("show");
+    setTimeout(() => toast.classList.remove("show"), 3000);
+}
+</script>
+
+</body>
+</html>
